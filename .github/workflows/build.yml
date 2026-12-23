@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        luaVersion: [ "5.4", "5.3", "5.2", "5.1", "luajit", "luajit-openresty" ]
+        luaVersion: [ "5.5", "5.4", "5.3", "5.2", "5.1", "luajit", "luajit-openresty" ]
         platform: [ "ubuntu-22.04", "macos-14", "windows-2022" ]
     runs-on: ${{ matrix.platform }}
     steps:
@@ -22,7 +22,7 @@ jobs:
         if: ${{ startsWith(matrix.platform, 'windows') && !startsWith(matrix.luaVersion, 'luajit') }}
         uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
       - name: Setup ‘lua’
-        uses: luarocks/gh-actions-lua@85e2287697275df96334743ac654241a8fd34ab3 # v13
+        uses: luarocks/gh-actions-lua@56eba09993704b908cc3c7c2753e630d18cb9696 # v14
         with:
           luaVersion: ${{ matrix.luaVersion }}
           buildCache: false
@@ -48,5 +48,9 @@ jobs:
           lua ltn12test.lua
           lua mimetest.lua
           lua urltest.lua
+          lua headerstest.lua
           lua test_socket_error.lua
+          lua test_tcp_receive_zero.lua
+          lua test_udp_receive_zero.lua
+          [ "$RUNNER_OS" = "Windows" ] || lua test_unixdgram_receive_zero.lua
           kill %1
