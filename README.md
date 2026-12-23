@@ -12,7 +12,7 @@ LuaSocket is a Lua extension library composed of two parts:
 
 ### Prerequisites
 
-LuaSocket with CMake Support relies on an installation of [Lua with CMake Support](https://github.com/KritzelKratzel/lua#readme). The same toolchain which has been used with *Lua with CMake Support* is required. LuaSocket gets all necessary path, header and library information from CMake `liblua` package data and will be installed automatically into the right directory locations - no hassle with `package.path` settings anymore.
+LuaSocket with CMake Support relies on an installation of [Lua with CMake Support](https://github.com/OneLuaPro/lua#readme). The same toolchain which has been used with *Lua with CMake Support* is required. LuaSocket gets all necessary path, header and library information from CMake `liblua` package data and will be installed automatically into the right directory locations - no hassle with `package.path` settings anymore.
 
 **Notice:** Present `makefiles` , `*.bat`-files,  `*.cmd`-files and `*.vcxproj`-files originate from original LuaSocket source code and are not used within the context of the CMake-based build infrastructure. Simply ignore them.
 
@@ -23,7 +23,7 @@ Open `Developer Command Prompt for VS 2022` and change drive and directory. Down
 ```cmd
 c:
 cd c:\Temp
-git clone https://github.com/KritzelKratzel/luasocket
+git clone https://github.com/OneLuaPro/luasocket
 cd luasocket
 ```
 
@@ -49,7 +49,7 @@ $ ./SyncFork.sh
 Original remote repo found.
 Already on 'master'
 Your branch is up to date with 'origin/master'.
-From github.com:KritzelKratzel/luasocket
+From github.com:OneLuaPro/luasocket
  * branch            master     -> FETCH_HEAD
 Already up to date.
 Already up to date.
